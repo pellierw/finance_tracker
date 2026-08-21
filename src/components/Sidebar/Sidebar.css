@@ -1,0 +1,665 @@
+@import '../../styles/variables.css';
+
+/* Анимации */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================ */
+/* ОСНОВНОЙ КОНТЕЙНЕР */
+/* ============================================ */
+
+.sidebar {
+  width: var(--sidebar-width);
+  background: #dce0e4;
+  color: var(--color-text-primary);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 97.7%;
+  border-radius: 24px;
+  box-shadow: 10px 0 30px rgba(114, 118, 124, 0.36), -5px 0 10px white;
+  transition: transform 0.3s ease;
+  z-index: 1000;
+}
+
+/* ============================================ */
+/* КНОПКА ГАМБУРГЕР (только на мобильных) */
+/* ============================================ */
+
+.sidebar__hamburger {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  width: 45px;
+  height: 45px;
+  border-radius: 14px;
+  background: #E8ECF0;
+  border: none;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 5px 5px 10px rgba(114, 118, 124, 0.36), -5px -5px 10px white;
+  z-index: 1001;
+  transition: all 0.2s ease;
+}
+
+.sidebar__hamburger:hover {
+  box-shadow: inset 3px 3px 6px rgba(114, 118, 124, 0.36), inset -3px -3px 6px white;
+}
+
+.sidebar__hamburger i {
+  font-size: 22px;
+  color: var(--color-text-primary);
+}
+
+/* Оверлей для мобильного меню */
+.sidebar__overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  animation: fadeIn 0.2s ease;
+}
+
+/* ============================================ */
+/* ПОЛЬЗОВАТЕЛЬ СВЕРХУ */
+/* ============================================ */
+
+.sidebar__user {
+  padding: 24px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #dce0e4; 
+  margin: 16px;
+  border-radius: 16px;
+}
+
+.sidebar__user-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  color: var(--color-primary);
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #E8ECF0;
+  box-shadow: 5px 5px 10px rgba(114, 118, 124, 0.36), -5px -5px 10px white;
+}
+
+.sidebar__user-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.sidebar__user-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* ============================================ */
+/* НАВИГАЦИЯ */
+/* ============================================ */
+
+.sidebar__nav {
+  list-style: none;
+  padding: 0;
+  margin: 16px 16px auto 16px;
+  overflow-y: auto;
+  max-height: 60vh;
+  background: #E8ECF0;
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: inset 5px 5px 10px rgba(114, 118, 124, 0.36), inset -3px -3px 6px white;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: calc(100% - 32px);
+}
+
+.sidebar__nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar__nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar__nav::-webkit-scrollbar-thumb {
+  background: rgba(114, 118, 124, 0.3);
+  border-radius: 10px;
+}
+
+.sidebar__nav-item {
+  width: 100%;
+}
+
+.sidebar__nav-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  color: #72767c;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  width: 100%;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 15px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.sidebar__nav-link:hover {
+  color: var(--color-text-primary);
+}
+
+.sidebar__nav-link--active {
+  background: #dce0e4;
+  color: var(--color-primary);
+  box-shadow: 3px 3px 6px rgba(114, 118, 124, 0.36), -3px -3px 6px white;
+  font-weight: 600;
+  transform: translateY(-2px);
+}
+
+.sidebar__nav-icon {
+  width: 22px;
+  font-size: 18px;
+  text-align: center;
+}
+
+/* ============================================ */
+/* ИНФОРМАЦИОННЫЕ БЛОКИ */
+/* ============================================ */
+
+.sidebar__info {
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 70px;
+  max-height: auto;
+}
+
+/* Совет дня */
+.sidebar__daily-tip {
+  background: #E8ECF0;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: inset 3px 3px 6px rgba(114, 118, 124, 0.36), inset -3px -3px 6px white;
+}
+
+.sidebar__daily-tip-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgb(52, 152, 219);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sidebar__daily-tip-header i {
+  font-size: 14px;
+}
+
+.sidebar__daily-tip-text {
+  font-size: 12px;
+  color: var(--color-text-primary);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Напоминания об обязательных платежах */
+.sidebar__bills-reminder {
+  background: #E8ECF0;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: inset 3px 3px 6px rgba(114, 118, 124, 0.36), inset -3px -3px 6px white;
+}
+
+.sidebar__bills-reminder-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #72767c;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sidebar__bills-reminder-header i {
+  font-size: 14px;
+}
+
+.sidebar__bills-reminder-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar__bill-reminder-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #E8ECF0;
+  box-shadow: 2px 2px 4px rgba(114, 118, 124, 0.16), -2px -2px 4px white;
+  border-left: 3px solid transparent;
+}
+
+.sidebar__bill-reminder-item--upcoming {
+  border-left-color: #c5a43b;
+}
+
+.sidebar__bill-reminder-item--urgent {
+  border-left-color: #f39c12;
+}
+
+.sidebar__bill-reminder-item--overdue {
+  border-left-color: #da373f;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.sidebar__bill-reminder-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.sidebar__bill-reminder-amount {
+  font-size: 12px;
+  font-weight: 600;
+  color: #72767c;
+}
+
+.sidebar__bill-reminder-item--overdue .sidebar__bill-reminder-name {
+  color: #da373f;
+}
+
+.sidebar__bill-reminder-more {
+  font-size: 11px;
+  color: #72767c;
+  text-align: center;
+  padding-top: 4px;
+}
+
+/* ============================================ */
+/* ФУТЕР */
+/* ============================================ */
+
+.sidebar__footer {
+  padding: 16px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 8px;
+  background: #dce0e4;
+  margin: 16px;
+  border-radius: 14px;
+}
+
+.sidebar__footer-btn {
+  text-decoration: none;
+  width: 40px;
+  height: 40px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  font-size: 18px;
+  border-radius: 10px;
+  background: #E8ECF0;
+  color: #72767c;
+  box-shadow: 5px 5px 10px rgba(114, 118, 124, 0.36), -5px -5px 10px white;
+}
+
+.sidebar__footer-btn:hover {
+  box-shadow: inset 3px 3px 6px rgba(114, 118, 124, 0.36), inset -3px -3px 6px white;
+}
+
+.sidebar__footer-btn:first-child:hover {
+  color: #da373f;
+}
+
+.sidebar__footer-btn:nth-child(2):hover {
+  color: #3498db;
+}
+
+.sidebar__footer-btn:last-child:hover {
+  color: #c5a43b;
+}
+
+/* ============================================ */
+/* ПОПАП ПОДТВЕРЖДЕНИЯ */
+/* ============================================ */
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+.popup-container {
+  background: #E8ECF0;
+  border-radius: 24px;
+  width: 90%;
+  max-width: 420px;
+  animation: slideUp 0.3s ease;
+  overflow: hidden;
+}
+
+.popup-container--small {
+  max-width: 380px;
+}
+
+.popup-header {
+  padding: 24px 24px 16px;
+  text-align: center;
+  background: #E8ECF0;
+}
+
+.popup-header--warning {
+  background: #E8ECF0;
+}
+
+.popup-icon {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+.popup-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.popup-content {
+  padding: 20px 24px;
+}
+
+.popup-text {
+  color: var(--color-text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.popup-text--secondary {
+  color: #72767c;
+  font-size: 13px;
+}
+
+.popup-buttons {
+  display: flex;
+  gap: 12px;
+  padding: 0 24px 24px 24px;
+}
+
+.popup-button {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.popup-button--cancel {
+  background: #E8ECF0;
+  color: var(--color-text-primary);
+  box-shadow: 10px 10px 20px rgba(114, 118, 124, 0.36), -5px -5px 10px white;
+}
+
+.popup-button--cancel:hover {
+  box-shadow: inset 5px 5px 10px rgba(114, 118, 124, 0.36), inset -5px -5px 10px white;
+}
+
+.popup-button--warning {
+  background: #da373f;
+  color: white;
+  box-shadow: 10px 10px 20px rgba(218, 55, 63, 0.3), -5px -5px 10px white;
+}
+
+.popup-button--warning:hover {
+  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.2), inset -3px -3px 6px rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================ */
+/* СПИННЕР ЗАГРУЗКИ */
+/* ============================================ */
+
+.sidebar__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 200px;
+}
+
+.sidebar__spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid rgba(114, 118, 124, 0.2);
+  border-top-color: var(--color-primary, #4F46E5);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* ============================================ */
+/* ТЁМНАЯ ТЕМА */
+/* ============================================ */
+
+[data-theme="dark"] .sidebar {
+  background: #2c2d2f;
+  box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5), -5px 0 10px rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .sidebar__user {
+  background: #2c2d2f;
+}
+
+[data-theme="dark"] .sidebar__user-name {
+  color: #e0e0e0;
+}
+
+[data-theme="dark"] .sidebar__user-icon {
+  background: #3e3f41;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5), -5px -5px 10px rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .sidebar__nav {
+  background: #3e3f41;
+  box-shadow: inset 5px 5px 10px rgba(0, 0, 0, 0.5), inset -3px -3px 6px rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .sidebar__nav-link {
+  color: #a0a0a0;
+}
+
+[data-theme="dark"] .sidebar__nav-link:hover {
+  color: #e0e0e0;
+}
+
+[data-theme="dark"] .sidebar__nav-link--active {
+  background: #2c2d2f;
+  color: var(--color-primary);
+  box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5), -3px -3px 6px rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .sidebar__daily-tip,
+[data-theme="dark"] .sidebar__bills-reminder {
+  background: #3e3f41;
+  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.5), inset -3px -3px 6px rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .sidebar__daily-tip-header,
+[data-theme="dark"] .sidebar__bills-reminder-header,
+[data-theme="dark"] .sidebar__bill-reminder-amount {
+  color: #a0a0a0;
+}
+
+[data-theme="dark"] .sidebar__daily-tip-text,
+[data-theme="dark"] .sidebar__bill-reminder-name {
+  color: #e0e0e0;
+}
+
+[data-theme="dark"] .sidebar__bill-reminder-item {
+  background: #3e3f41;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5), -2px -2px 4px rgba(255, 255, 255, 0.03);
+}
+
+[data-theme="dark"] .sidebar__bill-reminder-item--overdue .sidebar__bill-reminder-name {
+  color: #f87171;
+}
+
+[data-theme="dark"] .sidebar__bill-reminder-more {
+  color: #a0a0a0;
+}
+
+[data-theme="dark"] .sidebar__footer {
+  background: #2c2d2f;
+}
+
+[data-theme="dark"] .sidebar__footer-btn {
+  background: #3e3f41;
+  color: #a0a0a0;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5), -5px -5px 10px rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .sidebar__footer-btn:hover {
+  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.5), inset -3px -3px 6px rgba(255, 255, 255, 0.03);
+}
+
+[data-theme="dark"] .sidebar__footer-btn:first-child:hover {
+  color: #f87171;
+}
+
+[data-theme="dark"] .sidebar__footer-btn:nth-child(2):hover {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .sidebar__footer-btn:last-child:hover {
+  color: #fbbf24;
+}
+
+[data-theme="dark"] .sidebar__nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .sidebar__hamburger {
+  background: #3e3f41;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5), -5px -5px 10px rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .sidebar__hamburger i {
+  color: #e0e0e0;
+}
+
+[data-theme="dark"] .sidebar__hamburger:hover {
+  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.5), inset -3px -3px 6px rgba(255, 255, 255, 0.03);
+}
+
+[data-theme="dark"] .popup-container {
+  background: #3e3f41;
+  box-shadow: 20px 20px 50px rgba(0, 0, 0, 0.6), -5px -5px 10px rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .popup-header {
+  background: #3e3f41;
+}
+
+[data-theme="dark"] .popup-title {
+  color: #e0e0e0;
+}
+
+[data-theme="dark"] .popup-text {
+  color: #e0e0e0;
+}
+
+[data-theme="dark"] .popup-text--secondary {
+  color: #a0a0a0;
+}
+
+[data-theme="dark"] .popup-button--cancel {
+  background: #3e3f41;
+  color: #e0e0e0;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5), -5px -5px 10px rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .popup-button--cancel:hover {
+  box-shadow: inset 5px 5px 10px rgba(0, 0, 0, 0.5), inset -5px -5px 10px rgba(255, 255, 255, 0.03);
+}
+
+[data-theme="dark"] .popup-button--warning {
+  box-shadow: 5px 5px 10px rgba(218, 55, 63, 0.3), -5px -5px 10px rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .popup-button--warning:hover {
+  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.3), inset -3px -3px 6px rgba(255, 255, 255, 0.05);
+}

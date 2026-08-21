@@ -1,0 +1,100 @@
+@import '../../styles/variables.css';
+
+.header {
+  position: sticky;
+  top: 5px;
+  background: #E8ECF06b;
+  padding: 16px 24px;
+  margin-left: 10px;
+  border: none;
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 99;
+  backdrop-filter: blur(3px);
+  box-shadow: 10px 10px 30px rgba(114, 118, 124, 0.16), -5px -5px 10px white;
+  transition: all 0.3s ease;
+}
+
+.header__left {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header__logo-icon {
+  font-size: 24px;
+  color: var(--color-primary);
+}
+
+.header__logo-text {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.header__title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header__date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #E8ECF0;
+  border-radius: 12px;
+  color: #72767c;
+  font-weight: 500;
+  box-shadow: inset 5px 5px 8px rgba(114, 118, 124, 0.16), inset -5px -5px 8px white;
+  font-size: 14px;
+}
+
+.header__date-icon {
+  font-size: 14px;
+  color: var(--color-primary);
+}
+
+/* ============================================ */
+/* ТЁМНАЯ ТЕМА */
+/* ============================================ */
+
+[data-theme="dark"] .header {
+  background: #3e3f416b;
+  backdrop-filter: blur(3px);
+  box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.5), -5px -5px 10px rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .header__title {
+  color: #e0e0e0;
+}
+
+[data-theme="dark"] .header__logo-text {
+  color: #e0e0e0;
+}
+
+[data-theme="dark"] .header__date {
+  background: #3e3f41;
+  color: #a0a0a0;
+  box-shadow: inset 5px 5px 8px rgba(0, 0, 0, 0.5), inset -5px -5px 8px rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .header__date-icon {
+  color: var(--color-primary);
+}

@@ -1,0 +1,70 @@
+:root {
+  /* Основные цвета */
+  --color-primary: #81858b;
+  --color-primary-dark: #46494d;
+  
+  /* Цвета состояний */
+  --color-success: #87c278;
+  --color-danger: #f13f48;
+  --color-warning: #dd9b30;
+  
+  /* Текст */
+  --color-text-primary: #46494d;
+  --color-text-secondary: #81858b;
+  --color-text-light: #999;
+  
+  /* Фон и поверхности */
+  --color-background: #f5f7fa;
+  --color-white: #ffffff;
+  --color-border: #ddd;
+  
+  /* Неоморфизм — светлая тема */
+  --neumorph-bg: #E8ECF0;
+  --neumorph-shadow-dark: rgba(114, 118, 124, 0.36);
+  --neumorph-shadow-light: white;
+  --neumorph-text: #46494d;
+  --neumorph-text-secondary: #72767c;
+  
+  /* Размеры */
+  --sidebar-width: 250px;
+  --header-height: 80px;
+  --border-radius: 8px;
+  --border-radius-lg: 10px;
+  
+  /* Тени */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  
+  /* Отступы */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-xxl: 24px;
+}
+
+[data-theme="dark"] {
+  /* Текст */
+  --color-text-primary: #e0e0e0;
+  --color-text-secondary: #a0a0a0;
+  --color-text-light: #888;
+  
+  /* Фон и поверхности */
+  --color-background: #525355;
+  --color-white: #3e3f41;
+  --color-border: #4a4b4d;
+  
+  /* Неоморфизм — тёмная тема */
+  --neumorph-bg: #3e3f41;
+  --neumorph-shadow-dark: rgba(0, 0, 0, 0.5);
+  --neumorph-shadow-light: rgba(255, 255, 255, 0.05);
+  --neumorph-text: #e0e0e0;
+  --neumorph-text-secondary: #a0a0a0;
+  
+  /* Тени */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.3);
+}
