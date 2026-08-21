@@ -1,70 +1,47 @@
-# Getting Started with Create React App
+# Finance Tracker
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**Finance Tracker** — это современное веб-приложение для управления личными финансами. Оно помогает контролировать бюджет, отслеживать расходы, копить цели и анализировать финансовые привычки с помощью наглядных графиков.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Используемые технологии
 
-### `npm start`
+- **Frontend:**
+  - HTML5
+  - CSS
+  - React
+  - React Router
+  - Context API
+- **Визуализация данных:**
+  - Chart.js
+  - React-Chartjs-2
+- **Взаимодействие с данными:**
+  - REST API
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 📖 Описание проекта
 
-### `npm test`
+Finance Tracker — это полноценное решение для ведения личного бюджета. Приложение позволяет пользователю:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Регистрироваться** и **входить** в личный кабинет.
+-  **Добавлять доходы и расходы** с привязкой к категориям.
+-  **Устанавливать лимиты** на категории расходов.
+-  **Управлять обязательными платежами** (коммунальные услуги, подписки и т.д.).
+-  **Откладывать средства** в виртуальную копилку для достижения целей.
+-  **Просматривать аналитику** с графиками и тепловыми картами.
+-  **Строить прогнозы** на будущие периоды на основе истории транзакций.
+-  **Настраивать валюту, тему и язык интерфейса** (поддерживаются русский и английский языки).
+-  **Автоматически загружать курсы валют** с внешнего API.
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🛠 Установка и запуск (локально)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Следуйте этим шагам, чтобы развернуть проект на своем компьютере:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 1. Клонирование репозитория
+Откройте терминал и выполните команду:
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+git clone git@github.com:pellierw/finance_tracker.git
